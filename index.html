@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="hi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Never-Ending Flashcards — Questions </title>
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: #fff;
+      --accent: #1f6feb;
+      --muted: #667085;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--bg), #fff);
+      font-family: Inter, system-ui, Arial;
+      color: #0f172a;
+      padding: 18px
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      margin: 0
+    }
+
+    .meta {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .chip {
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      font-weight: 600
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06)
+    }
+
+    .question {
+      font-size: 1.05rem;
+      margin-bottom: 14px
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .opt {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e8eefc;
+      background: #fbfdff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform .08s ease, box-shadow .08s ease
+    }
+
+    .opt:hover {
+      transform: translateY(-3px)
+    }
+
+    .opt.correct {
+      background: linear-gradient(90deg, #e6ffef, #f0fff4);
+      border-color: #34d399
+    }
+
+    .opt.wrong {
+      background: linear-gradient(90deg, #fff0f0, #fff6f6);
+      border-color: #fb7185
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      justify-content: space-between
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .small {
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      border-radius: 8px
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px
+    }
+
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem
+    }
+
+    @media (max-width:640px) {
+      .options {
+        grid-template-columns: 1fr
+      }
+
+      .question {
+        font-size: 1rem
+      }
+    }
+
+    .top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .stat {
+      font-size: 0.95rem;
+      color: var(--muted)
+    }
+
+    :root {
+      --bg1: #e0f7fa;
+      /* top gradient */
+      --bg2: #e3f2fd;
+      /* bottom gradient */
+      --card: #ffffff;
+      --accent: #1976d2;
+      --muted: #546e7a;
+      --correct: #4caf50;
+      --wrong: #e53935;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      font-family: Inter, system-ui, Arial;
+      color: #0f172a;
+      padding: 18px
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      margin: 0
+    }
+
+    .meta {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .chip {
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-weight: 600
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08)
+    }
+
+    .question {
+      font-size: 1.05rem;
+      margin-bottom: 14px
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .opt {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      background: #fafafa;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform .08s ease, box-shadow .08s ease
+    }
+
+    .opt:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08)
+    }
+
+    .opt.correct {
+      background: linear-gradient(90deg, #e8f5e9, #f1f8f6);
+      border-color: var(--correct);
+      color: var(--correct)
+    }
+
+    .opt.wrong {
+      background: linear-gradient(90deg, #ffebee, #fff5f5);
+      border-color: var(--wrong);
+      color: var(--wrong)
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      justify-content: space-between
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .small {
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      border-radius: 8px
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px
+    }
+
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem
+    }
+
+    @media (max-width:640px) {
+      .options {
+        grid-template-columns: 1fr
+      }
+
+      .question {
+        font-size: 1rem
+      }
+    }
+
+    .stat {
+      font-size: 0.95rem;
+      color: var(--muted)
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Never-Ending Flashcards</h1>
+        <div class="stat">Unlimited random multiple-choice questions <b>By Mohammad Aavesh Sajid</b></div>
+      </div>
+      <div class="meta">
+        <div class="chip">Score: <span id="score">0</span></div>
+        <div class="chip">Answered: <span id="answered">0</span></div>
+        <button id="restart" class="btn small">Restart</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div id="question" class="question">Loading question...</div>
+        <div id="options" class="options"></div>
+        <div class="hint" id="hint"></div>
+
+        <div class="controls">
+          <div class="top-row">
+            <button id="next" class="btn small">Next</button>
+            <button id="auto" class="btn small" title="Auto-generate next after answering">Auto Next: OFF</button>
+          </div>
+          <div class="stat">Tip: Press 1–4 to answer, or N for next</div>
+        </div>
+      </section>
+
+      <footer>Designed to keep questions coming — save as <code>index.html</code> and open in your browser.</footer>
+    </main>
+  </div>
+
+  <script>
+    /*
+     Single-file infinite flashcard generator.
+     Features:
+     - Unlimited questions by mixing a bank + procedural generators
+     - 4-option MCQ always (one correct)
+     - Score & answered tracking
+     - Keyboard support (1-4 to choose, N for next)
+     - "Auto Next" toggles auto-advance after answer
+    */
+
+    const scoreEl = document.getElementById('score');
+    const answeredEl = document.getElementById('answered');
+    const qEl = document.getElementById('question');
+    const optsEl = document.getElementById('options');
+    const hintEl = document.getElementById('hint');
+    const nextBtn = document.getElementById('next');
+    const restartBtn = document.getElementById('restart');
+    const autoBtn = document.getElementById('auto');
+
+    let score = 0;
+    let answered = 0;
+    let autoNext = false;
+
+    // Small curated bank (correct answers included). We'll also use procedural generators.
+    const BANK = [
+      { q: 'What is the capital of France?', a: 'Paris', choices: ['Paris', 'London', 'Rome', 'Berlin'] },
+      { q: 'Which planet is known as the Red Planet?', a: 'Mars', choices: ['Venus', 'Mars', 'Jupiter', 'Saturn'] },
+      { q: 'Who wrote Macbeth?', a: 'William Shakespeare', choices: ['William Shakespeare', 'Jane Austen', 'Charles Dickens', 'Mark Twain'] },
+      { q: 'What is the chemical symbol for gold?', a: 'Au', choices: ['Ag', 'Au', 'Fe', 'Pb'] },
+      { q: 'Which ocean is the largest?', a: 'Pacific Ocean', choices: ['Atlantic Ocean', 'Pacific Ocean', 'Indian Ocean', 'Arctic Ocean'] },
+      { q: 'Which country uses the currency Yen?', a: 'Japan', choices: ['China', 'Japan', 'South Korea', 'Thailand'] },
+      { q: 'What is H2O commonly known as?', a: 'Water', choices: ['Oxygen', 'Water', 'Hydrogen', 'Salt'] },
+      { q: 'Which language has the most native speakers?', a: 'Mandarin Chinese', choices: ['English', 'Spanish', 'Hindi', 'Mandarin Chinese'] },
+      { q: 'Which city is the capital of India?', a: 'New Delhi', choices: ['Mumbai', 'New Delhi', 'Kolkata', 'Chennai'] },
+      { q: 'Who painted the Mona Lisa?', a: 'Leonardo da Vinci', choices: ['Pablo Picasso', 'Leonardo da Vinci', 'Vincent van Gogh', 'Michelangelo'] }
+    ];
+
+    // Helpful lists for procedural generation
+    const CAPITALS = [
+      ['Paris', 'France'], ['Rome', 'Italy'], ['Berlin', 'Germany'], ['Madrid', 'Spain'], ['Ottawa', 'Canada'],
+      ['Brasilia', 'Brazil'], ['Tokyo', 'Japan'], ['Canberra', 'Australia'], ['Lisbon', 'Portugal'], ['Athens', 'Greece'],
+      ['New Delhi', 'India'], ['Beijing', 'China'], ['Moscow', 'Russia'], ['Seoul', 'South Korea'], ['Ankara', 'Turkey']
+    ];
+
+    const SIMPLE_FACTS = [
+      ['2+2', '4'], ['5+7', '12'], ['12-5', '7'], ['9×6', '54'], ['49÷7', '7']
+    ];
+
+    // Utility: shuffle array
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Procedural generators: returns {q,a,choices,hint}
+    function generateMath() {
+      // random simple arithmetic, ensure integer answers
+      const ops = ['+', '-', '×', '÷'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a, b, ans, question;
+      if (op === '+') { a = rand(1, 60); b = rand(1, 60); ans = a + b; question = `${a} + ${b} = ?`; }
+      if (op === '-') { a = rand(10, 80); b = rand(1, Math.min(40, a)); ans = a - b; question = `${a} - ${b} = ?`; }
+      if (op === '×') { a = rand(2, 12); b = rand(2, 12); ans = a * b; question = `${a} × ${b} = ?`; }
+      if (op === '÷') { b = rand(2, 12); ans = rand(2, 12); a = b * ans; question = `${a} ÷ ${b} = ?`; }
+      // create options around correct answer
+      let choices = new Set([String(ans)]);
+      while (choices.size < 4) {
+        let delta = Math.max(1, Math.round(Math.abs(ans) * 0.2)) || 2;
+        let wrong = ans + rand(-3 * delta, 3 * delta);
+        if (wrong === ans) wrong += delta;
+        choices.add(String(wrong));
+      }
+      return { q: question, a: String(ans), choices: shuffle(Array.from(choices)), hint: 'Math question' };
+    }
+
+    function generateCapital() {
+      const pick = CAPITALS[Math.floor(Math.random() * CAPITALS.length)];
+      const city = pick[0], country = pick[1];
+      // make distractors: other cities
+      let choices = new Set([city]);
+      while (choices.size < 4) {
+        const other = CAPITALS[Math.floor(Math.random() * CAPITALS.length)][0];
+        choices.add(other);
+      }
+      return { q: `What is the capital of ${country}?`, a: city, choices: shuffle(Array.from(choices)), hint: 'Geography' };
+    }
+
+    function generateTrueFalseMCQ() {
+      // pick a simple fact and flip it sometimes
+      const facts = [
+        { s: 'The Pacific Ocean is the largest ocean.', t: true },
+        { s: 'The chemical symbol for sodium is S.', t: false },
+        { s: 'Light travels faster than sound.', t: true },
+        { s: 'The square root of 81 is 10.', t: false },
+        { s: 'Venus is the closest planet to the Sun.', t: false } // sometimes Mercury is
+      ];
+      const f = facts[Math.floor(Math.random() * facts.length)];
+      const correct = f.t ? 'True' : 'False';
+      // build distractors by mixing True/False with plausible text
+      const choices = shuffle([correct, correct === 'True' ? 'False' : 'True', 'Both', 'Neither']).slice(0, 4);
+      return { q: f.s, a: correct, choices, hint: 'Pick True or False style option' };
+    }
+
+    function generateFromBank() {
+      const b = BANK[Math.floor(Math.random() * BANK.length)];
+      // ensure 4 choices: if bank includes choices, use them; else make from other answers
+      let choices = (b.choices && b.choices.length >= 4) ? b.choices.slice(0, 4) : [b.a];
+      const pool = BANK.map(x => x.a).filter(x => x !== b.a);
+      while (choices.length < 4) {
+        const p = pool[Math.floor(Math.random() * pool.length)];
+        if (!choices.includes(p)) choices.push(p);
+      }
+      return { q: b.q, a: b.a, choices: shuffle(choices), hint: 'From bank' };
+    }
+
+    function generateSynonym() {
+      // simple English synonyms set
+      const syns = [
+        { q: 'Choose the synonym of "quick".', a: 'fast', choices: ['fast', 'sad', 'small', 'late'] },
+        { q: 'Choose the synonym of "happy".', a: 'joyful', choices: ['angry', 'joyful', 'cold', 'rare'] },
+        { q: 'Choose the synonym of "begin".', a: 'start', choices: ['stop', 'start', 'lose', 'hold'] },
+      ];
+      const item = syns[Math.floor(Math.random() * syns.length)];
+      return { q: item.q, a: item.a, choices: shuffle(item.choices), hint: 'Vocabulary' };
+    }
+
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+    // Master generator picks randomly among strategies to ensure variety and effectively infinite stream
+    function generateQuestion() {
+      const strategies = [generateFromBank, generateMath, generateCapital, generateTrueFalseMCQ, generateSynonym];
+      const choice = strategies[rand(0, strategies.length - 1)];
+      return choice();
+    }
+
+    // Rendering & behavior
+    function renderQuestion() {
+      const current = generateQuestion();
+      qEl.textContent = current.q;
+      hintEl.textContent = current.hint || '';
+      optsEl.innerHTML = '';
+      current.choices.forEach((ch, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.textContent = `${idx + 1}. ${ch}`;
+        b.dataset.value = ch;
+        b.onclick = () => handleAnswer(b, ch, current.a);
+        optsEl.appendChild(b);
+      });
+      // focus first option for keyboard
+      const first = optsEl.querySelector('.opt');
+      if (first) first.focus();
+    }
+
+    function handleAnswer(btn, choice, correct) {
+      // if already answered, ignore
+      const all = Array.from(optsEl.querySelectorAll('.opt'));
+      if (all.some(x => x.disabled)) return;
+      all.forEach(o => o.disabled = true);
+      if (choice === correct || normalize(choice) === normalize(correct)) {
+        btn.classList.add('correct');
+        score += 1;
+      } else {
+        btn.classList.add('wrong');
+        // reveal correct
+        const correctEl = all.find(o => normalize(o.dataset.value) === normalize(correct));
+        if (correctEl) correctEl.classList.add('correct');
+      }
+      answered += 1;
+      updateMeta();
+      if (autoNext) setTimeout(() => renderQuestion(), 850);
+    }
+
+    function normalize(s) { return String(s).trim().toLowerCase(); }
+
+    function updateMeta() {
+      scoreEl.textContent = score;
+      answeredEl.textContent = answered;
+    }
+
+    // Controls
+    nextBtn.addEventListener('click', () => renderQuestion());
+    restartBtn.addEventListener('click', () => {
+      score = 0; answered = 0; updateMeta(); renderQuestion();
+    });
+    autoBtn.addEventListener('click', () => {
+      autoNext = !autoNext;
+      autoBtn.textContent = 'Auto Next: ' + (autoNext ? 'ON' : 'OFF');
+    });
+
+    // Keyboard support: 1..4 to answer, N for next, R for restart, A for auto toggle
+    document.addEventListener('keydown', (e) => {
+      const opts = Array.from(optsEl.querySelectorAll('.opt'));
+      if (!opts.length) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const idx = parseInt(e.key) - 1;
+        const target = opts[idx];
+        if (target && !target.disabled) target.click();
+      } else if (e.key.toLowerCase() === 'n') {
+        renderQuestion();
+      } else if (e.key.toLowerCase() === 'r') {
+        restartBtn.click();
+      } else if (e.key.toLowerCase() === 'a') {
+        autoBtn.click();
+      }
+    });
+
+    // Init
+    renderQuestion();
+    updateMeta();
+  </script>
+</body>
+
+</html>
